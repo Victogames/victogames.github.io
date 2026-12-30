@@ -11,8 +11,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-BVCMFJLN.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dz1AKylM.css">
+  <script type="module" crossorigin src="./assets/index-C8F5IJDr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Y0C4D1KT.css">
 </head>
 <body>
 <canvas id="view" tabindex="0"></canvas>
@@ -21,10 +21,11 @@
   <div id="crystals"><i></i><b id="count">0</b></div>
   <div id="stats"></div>
   <button id="admire" data-aria="view.open">🔍</button>
+  <button id="look" class="wheel" data-aria="look.change"></button>
   <button id="pause" data-aria="menu.title">II</button>
   <div id="toast" role="status"></div>
 </div>
-<button id="use" hidden><span id="use-text"></span><kbd id="use-key"></kbd></button>
+<div id="use" hidden><span id="use-text"></span><kbd id="use-key"></kbd></div>
 <div id="ouch"></div>
 <div id="fade"></div>
 <div id="touch" hidden>
@@ -38,6 +39,7 @@
 </div>
 <div id="viewer" hidden>
   <p data-i18n="view.help"></p>
+  <button id="view-look" class="wheel" data-aria="look.change"></button>
   <button id="view-out" data-aria="view.out">−</button>
   <button id="view-in" data-aria="view.in">+</button>
   <button id="view-close" class="main" data-i18n="view.close"></button>
@@ -64,6 +66,8 @@
     <label><span data-i18n="set.language"></span><select id="s-lang"><option value="cs">Čeština</option><option value="en">English</option></select></label>
     <label><span data-i18n="set.invert"></span><input id="s-invert" type="checkbox"></label>
     <label><span data-i18n="set.follow"></span><input id="s-follow" type="checkbox"></label>
+    <label><span data-i18n="set.look"></span><select id="s-look"><option value="tropicky" data-i18n="look.tropicky"></option><option value="ohnivy" data-i18n="look.ohnivy"></option><option value="ledovy" data-i18n="look.ledovy"></option><option value="kouzelny" data-i18n="look.kouzelny"></option><option value="lavovy" data-i18n="look.lavovy"></option></select></label>
+    <label><span data-i18n="set.scarf"></span><input id="s-scarf" type="checkbox"></label>
     <h2 data-i18n="update.heading"></h2>
     <p><span data-i18n="update.version"></span> <span id="version-menu"></span></p>
     <div id="updates" class="row"><button id="check" data-i18n="update.check"></button><p id="update-msg" role="status"></p></div>
