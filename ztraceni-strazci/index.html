@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Ztracení strážci – prototyp</title>
+<meta name="claude:search" content="Technický prototyp 3D plošinovky Ztracení strážci. Hráč běhá testovací figurkou po zkušebním hřišti, skáče, plachtí a sbírá krystaly. Ovládání dotykem, klávesnicí a myší nebo gamepadem. Měří FPS.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#12303d">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+  <script type="module" crossorigin src="./assets/index-BS2N6t2E.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-ieN_5f3V.css">
+</head>
+<body>
+<canvas id="view" tabindex="0"></canvas>
+<div id="hud" hidden>
+  <div id="crystals"><i></i><b id="count">0</b></div>
+  <div id="stats"></div>
+  <button id="pause" data-aria="menu.title">II</button>
+  <div id="toast" role="status"></div>
+</div>
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="t-lunge" data-i18n="touch.lunge"></button>
+  <button id="t-jump" data-i18n="touch.jump"></button>
+  <button id="t-center" data-aria="touch.center">◎</button>
+</div>
+<div id="menu" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+    <h1 id="menu-title" data-i18n="menu.title"></h1>
+    <button id="resume" class="main" data-i18n="menu.resume"></button>
+    <p id="help"></p>
+    <label><span data-i18n="set.sensitivity"></span><input id="s-sens" type="range" min="0.3" max="2.5" step="0.1"></label>
+    <label><span data-i18n="set.distance"></span><input id="s-dist" type="range" min="4" max="10" step="0.5"></label>
+    <label><span data-i18n="set.quality"></span><select id="s-quality"><option value="low" data-i18n="q.low"></option><option value="medium" data-i18n="q.medium"></option><option value="high" data-i18n="q.high"></option></select></label>
+    <label><span data-i18n="set.language"></span><select id="s-lang"><option value="cs">Čeština</option><option value="en">English</option></select></label>
+    <label><span data-i18n="set.invert"></span><input id="s-invert" type="checkbox"></label>
+    <label><span data-i18n="set.follow"></span><input id="s-follow" type="checkbox"></label>
+    <h2 data-i18n="menu.save"></h2>
+    <div class="row"><button id="export" data-i18n="save.export"></button><button id="import" data-i18n="save.import"></button><button id="reset" data-i18n="save.reset"></button></div>
+    <textarea id="save-text" rows="3" hidden></textarea>
+    <h2 data-i18n="menu.report"></h2>
+    <p data-i18n="report.help"></p>
+    <div class="row"><button id="measure" data-i18n="report.measure"></button></div>
+    <pre id="report"></pre>
+    <p id="msg" role="status"></p>
+  </div>
+</div>
+<div id="rotate"><span></span><p data-i18n="rotate"></p></div>
+<div id="loading"><h1>Ztracení strážci</h1><p id="load-text">Načítám…</p></div>
+</body>
+</html>
