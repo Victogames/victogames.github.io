@@ -1,13 +1,20 @@
-const CACHE = "zs2-c035841d8ea6";
-const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-XZEdXuTz.glb","./assets/index-DQqGWi9w.css","./assets/index-UGvmW7c0.js","./assets/zippy-DJsOuOil.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+// Čas sestavení: web chvíli po nahrání podává střídavě starou a novou verzi a podle něj se pozná, která je která.
+const TIME = 1798670816979;
+const CACHE = `zs2-${TIME}-02748af3bcce`;
+const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-XZEdXuTz.glb","./assets/index-DMoJ5n2d.js","./assets/index-DQqGWi9w.css","./assets/zippy-DJsOuOil.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 const install = async () => {
   // Verze z prvních dnů prototypu neuměly aktualizaci potvrdit, proto se nahradí hned.
   if ((await caches.keys()).some((k) => k.startsWith("zs-"))) self.skipWaiting();
+  // Starší verze nikdy nenahradí novější.
+  if ((await caches.keys()).some((k) => Number(/^zs2-(\d+)-/.exec(k)?.[1] ?? 0) > TIME)) throw new Error("starší verze");
+  // Stránka musí patřit k téhle verzi, jinak se instalace zahodí a zkusí později.
+  const page = await (await fetch("./", { cache: "reload" })).text(), script = FILES.find((f) => /index-[^/]*\.js$/.test(f));
+  if (!script || !page.includes(script)) throw new Error("web ještě nepodává celou novou verzi");
   await (await caches.open(CACHE)).addAll(FILES.map((f) => new Request(f, { cache: "reload" })));
 };
 // "reload" obchází mezipaměť prohlížeče, jinak by se mohla smíchat stará stránka s novými soubory.
 self.addEventListener("install", (e) => e.waitUntil(install()));
-self.addEventListener("message", (e) => { if (e.data === "aktualizovat") self.skipWaiting(); });
+self.addEventListener("message", (e) => { if (e.data === "aktualizovat") self.skipWaiting(); else if (e.data === "cas") e.ports[0]?.postMessage(TIME); });
 // Nová verze naběhne po potvrzení hráčem nebo po zavření hry, nikdy uprostřed hraní.
 self.addEventListener("activate", (e) => e.waitUntil(
   caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("zs") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
