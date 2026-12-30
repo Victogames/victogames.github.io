@@ -11,8 +11,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-CreWSWjq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ieN_5f3V.css">
+  <script type="module" crossorigin src="./assets/index-018Vb6YA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4ALtWAs.css">
 </head>
 <body>
 <canvas id="view" tabindex="0"></canvas>
@@ -28,10 +28,21 @@
   <button id="t-jump" data-i18n="touch.jump"></button>
   <button id="t-center" data-aria="touch.center">◎</button>
 </div>
+<div id="title" hidden>
+  <h1>Ztracení<br>strážci</h1>
+  <p id="stage" data-i18n="title.stage"></p>
+  <button id="update-title" class="update" data-i18n="update.now" hidden></button>
+  <button id="play" class="main" data-i18n="title.play"></button>
+  <button id="settings" data-i18n="title.settings"></button>
+  <p class="small"><span data-i18n="update.version"></span> <span id="version"></span></p>
+  <p id="notice" class="small" role="status"></p>
+</div>
 <div id="menu" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
-    <h1 id="menu-title" data-i18n="menu.title"></h1>
-    <button id="resume" class="main" data-i18n="menu.resume"></button>
+    <h1 id="menu-title" ></h1>
+    <button id="resume" class="main"></button>
+    <button id="update-menu" class="update" data-i18n="update.now" hidden></button>
+    <button id="to-title" data-i18n="menu.totitle"></button>
     <p id="help"></p>
     <label><span data-i18n="set.sensitivity"></span><input id="s-sens" type="range" min="0.3" max="2.5" step="0.1"></label>
     <label><span data-i18n="set.distance"></span><input id="s-dist" type="range" min="4" max="10" step="0.5"></label>
@@ -39,6 +50,9 @@
     <label><span data-i18n="set.language"></span><select id="s-lang"><option value="cs">Čeština</option><option value="en">English</option></select></label>
     <label><span data-i18n="set.invert"></span><input id="s-invert" type="checkbox"></label>
     <label><span data-i18n="set.follow"></span><input id="s-follow" type="checkbox"></label>
+    <h2 data-i18n="update.heading"></h2>
+    <p><span data-i18n="update.version"></span> <span id="version-menu"></span></p>
+    <div id="updates" class="row"><button id="check" data-i18n="update.check"></button><p id="update-msg" role="status"></p></div>
     <h2 data-i18n="menu.save"></h2>
     <div class="row"><button id="export" data-i18n="save.export"></button><button id="import" data-i18n="save.import"></button><button id="reset" data-i18n="save.reset"></button></div>
     <textarea id="save-text" rows="3" hidden></textarea>
@@ -50,6 +64,6 @@
   </div>
 </div>
 <div id="rotate"><span></span><p data-i18n="rotate"></p></div>
-<div id="loading"><h1>Ztracení strážci</h1><p id="load-text">Načítám…</p></div>
+<div id="loading"><h1>Ztracení strážci</h1><p id="load-text">Načítám…</p><button id="repair" hidden></button></div>
 </body>
 </html>
