@@ -1,5 +1,5 @@
-const CACHE = "zs2-dc95109ae2b3";
-const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-6cNPBaru.glb","./assets/index-Bfbjh_yL.js","./assets/index-CBrkOdAv.css","./assets/zippy-DEcz1thO.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const CACHE = "zs2-a5c679392a7f";
+const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-6cNPBaru.glb","./assets/index-CBrkOdAv.css","./assets/index-LAcWiyFF.js","./assets/zippy-Dl_iBOGW.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 const install = async () => {
   // Verze z prvních dnů prototypu neuměly aktualizaci potvrdit, proto se nahradí hned.
   if ((await caches.keys()).some((k) => k.startsWith("zs-"))) self.skipWaiting();
