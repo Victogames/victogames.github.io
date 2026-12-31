@@ -31,7 +31,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Sestavení zkušební staré verze
         run: |
-          npx electron-builder --win --x64 --config electron-builder.json --publish never "--config.extraMetadata.version=0.0.1" "--config.directories.output=stara" "--config.publish.provider=generic" "--config.publish.url=http://127.0.0.1:8765"
+          node -e "const f=require('fs'),c=JSON.parse(f.readFileSync('electron-builder.json','utf8'));c.publish={provider:'generic',url:'http://127.0.0.1:8765'};f.writeFileSync('stara.json',JSON.stringify(c))"
+          npx electron-builder --win --x64 --config stara.json --publish never "--config.extraMetadata.version=0.0.1" "--config.directories.output=stara"
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Instalace, hra, aktualizace, uložená hra, odinstalace
         run: |
