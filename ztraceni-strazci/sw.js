@@ -1,7 +1,7 @@
 // Čas sestavení: web chvíli po nahrání podává střídavě starou a novou verzi a podle něj se pozná, která je která.
-const TIME = 1798716376148;
-const CACHE = `zs2-${TIME}-321701daa5a9`;
-const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-XZEdXuTz.glb","./assets/diamant-tyrkys-D_O88B7s.webp","./assets/diamanty-otaceni-B4kV-hcB.webp","./assets/faustina-latin-700-normal-Qj8SH0F8.woff2","./assets/faustina-latin-ext-700-normal-CQHUdCMt.woff2","./assets/index-Bfc6EJ6w.js","./assets/index-Bnn9a5mS.css","./assets/lista-CTUvxnIu.webp","./assets/logo-ByzKW0eS.webp","./assets/moucha-Cou8cp55.webp","./assets/polozka-B1F-IoO2.webp","./assets/srdicko-BAF6GrCk.webp","./assets/zippy-BlUKA7Jw.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const TIME = 1798717697130;
+const CACHE = `zs2-${TIME}-dc5cf370be14`;
+const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-XZEdXuTz.glb","./assets/diamant-tyrkys-D_O88B7s.webp","./assets/diamanty-otaceni-B4kV-hcB.webp","./assets/faustina-latin-700-normal-Qj8SH0F8.woff2","./assets/faustina-latin-ext-700-normal-CQHUdCMt.woff2","./assets/index-BA5_sNJi.js","./assets/index-Bnn9a5mS.css","./assets/lista-CTUvxnIu.webp","./assets/logo-ByzKW0eS.webp","./assets/moucha-Cou8cp55.webp","./assets/polozka-B1F-IoO2.webp","./assets/srdicko-BAF6GrCk.webp","./assets/zippy-BlUKA7Jw.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 const install = async () => {
   // Verze z prvních dnů prototypu neuměly aktualizaci potvrdit, proto se nahradí hned.
   if ((await caches.keys()).some((k) => k.startsWith("zs-"))) self.skipWaiting();
