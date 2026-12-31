@@ -1,0 +1,61 @@
+# Z hotové webové verze sestaví instalačku pro Windows, na skutečných Windows ji vyzkouší a zveřejní ke stažení.
+name: Instalačka pro Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["ztraceni-strazci/**", "desktop/**", ".github/workflows/windows.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: windows
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      VERZE: 0.1.${{ github.run_number }}
+    defaults:
+      run: { working-directory: desktop, shell: pwsh }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - run: npm ci
+      - run: node priprav-hru.cjs ../ztraceni-strazci game
+      - name: Sestavení nové verze
+        run: |
+          npx electron-builder --win --x64 --config electron-builder.json --publish never "--config.extraMetadata.version=$env:VERZE" "--config.directories.output=nova"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Sestavení zkušební staré verze
+        run: |
+          npx electron-builder --win --x64 --config electron-builder.json --publish never "--config.extraMetadata.version=0.0.1" "--config.directories.output=stara" "--config.publish.provider=generic" "--config.publish.url=http://127.0.0.1:8765"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Instalace, hra, aktualizace, uložená hra, odinstalace
+        run: |
+          $dir = "$env:RUNNER_TEMP\hra"; $exe = "$dir\Zippy.exe"
+          Start-Process (Resolve-Path stara\Zippy-instalace.exe) -ArgumentList "/S", "/D=$dir" -Wait
+          if (-not (Test-Path $exe)) { throw "Aplikace se nenainstalovala" }
+          node test/zkouska.mjs $exe; if ($LASTEXITCODE -ne 0) { exit 1 }
+          $server = Start-Process node -ArgumentList "test/server.mjs", "nova", "8765" -PassThru -NoNewWindow
+          $env:AKTUALIZACE = "1"; node test/zkouska.mjs $exe; $code = $LASTEXITCODE; $env:AKTUALIZACE = ""
+          if ($code -ne 0) { exit 1 }
+          for ($i = 0; $i -lt 90; $i++) { if ((Test-Path $exe) -and (Get-Item $exe).VersionInfo.ProductVersion.StartsWith($env:VERZE)) { break }; Start-Sleep 1 }
+          $now = (Get-Item $exe).VersionInfo.ProductVersion
+          if (-not $now.StartsWith($env:VERZE)) { throw "Po aktualizaci je tu verze $now místo $env:VERZE" }
+          for ($i = 0; $i -lt 60 -and -not (Get-Process Zippy -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+          if (-not (Get-Process Zippy -ErrorAction SilentlyContinue)) { throw "Hra se po aktualizaci sama nespustila" }
+          Start-Sleep 5; Get-Process Zippy | Stop-Process -Force; Start-Sleep 2; Stop-Process $server.Id -Force
+          $env:POSTUP = "1"; node test/zkouska.mjs $exe; if ($LASTEXITCODE -ne 0) { exit 1 }
+          Write-Host "OK: aktualizováno na $now, uložená hra zůstala"
+          Start-Process (Get-ChildItem "$dir\Uninstall*.exe").FullName -ArgumentList "/S" -Wait
+          for ($i = 0; $i -lt 30 -and (Test-Path $exe); $i++) { Start-Sleep 1 }
+          if (Test-Path $exe) { throw "Odinstalace nechala program na disku" }
+          if (-not (Get-ChildItem "$env:APPDATA" -Directory | Where-Object Name -like "*traceni*")) { throw "Odinstalace smazala uloženou hru" }
+      - name: Zveřejnění ke stažení
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "v$env:VERZE" nova/Zippy-instalace.exe nova/Zippy-instalace.exe.blockmap nova/latest.yml --latest --title "Zippy $env:VERZE" --notes "Instalačka hry Zippy pro Windows."
+          if ($LASTEXITCODE -ne 0) { exit 1 }

@@ -1,0 +1,15 @@
+{
+  "name": "ztraceni-strazci-desktop",
+  "productName": "Zippy",
+  "description": "Zippy",
+  "author": "Victogames",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron-builder": "26.18.0"
+  }
+}

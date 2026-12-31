@@ -1,0 +1,50 @@
+{
+  "appId": "cz.victogames.ztracenistrazci",
+  "electronVersion": "45.8.3",
+  "directories": {
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "main.cjs",
+    "preload.cjs",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "game",
+      "to": "game"
+    }
+  ],
+  "electronLanguages": [
+    "cs",
+    "en-US"
+  ],
+  "publish": {
+    "provider": "github",
+    "owner": "Victogames",
+    "repo": "victogames.github.io"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "artifactName": "Zippy-instalace.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "deleteAppDataOnUninstall": false,
+    "language": "1029",
+    "installerLanguages": [
+      "cs_CZ",
+      "en_US"
+    ]
+  }
+}
