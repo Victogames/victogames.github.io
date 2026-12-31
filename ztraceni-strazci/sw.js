@@ -1,7 +1,7 @@
 // Čas sestavení: web chvíli po nahrání podává střídavě starou a novou verzi a podle něj se pozná, která je která.
-const TIME = 1798677487339;
-const CACHE = `zs2-${TIME}-fd3c2bffcaf6`;
-const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-XZEdXuTz.glb","./assets/index-DyV6t9wl.css","./assets/index-V4onV1Dy.js","./assets/zippy-BFISTe34.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
+const TIME = 1798679038906;
+const CACHE = `zs2-${TIME}-c3c4e87d48bc`;
+const FILES = ["./", "./assets/HavokPhysics-BqNY-4N9.wasm","./assets/buzzy-XZEdXuTz.glb","./assets/index-CoQnsYbI.js","./assets/index-DyV6t9wl.css","./assets/zippy-BFISTe34.glb","./icon-192.png","./icon-512.png","./index.html","./manifest.webmanifest"];
 const install = async () => {
   // Verze z prvních dnů prototypu neuměly aktualizaci potvrdit, proto se nahradí hned.
   if ((await caches.keys()).some((k) => k.startsWith("zs-"))) self.skipWaiting();
