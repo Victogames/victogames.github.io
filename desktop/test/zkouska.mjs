@@ -34,7 +34,7 @@ let before;
 if (process.env.AKTUALIZACE) {
   await session(async (run, until) => {
     await until("!document.getElementById('update-title').hidden", "nabídka nové verze");
-    void run("document.getElementById('update-title').click()").catch(() => undefined); await sleep(6000);
+    void run("document.getElementById('update-title').click()").catch(() => undefined); await sleep(12000);
   });
   console.log("OK: hra nabídla novou verzi a spustila aktualizaci"); process.exit(0);
 }

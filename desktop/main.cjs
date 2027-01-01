@@ -39,6 +39,7 @@ function watchUpdates() {
   let ready = false, win = null, asking = null;
   const tell = () => { if (ready && win && !win.isDestroyed()) win.webContents.send("aktualizace-pripravena"); };
   autoUpdater.on("update-downloaded", () => { ready = true; tell(); });
+  autoUpdater.on("download-progress", (p) => { if (win && !win.isDestroyed()) win.webContents.send("aktualizace-stahuje", Math.min(1, (p.percent || 0) / 100)); });
   autoUpdater.on("error", () => undefined); // bez internetu se hraje dál
   const check = async () => {
     if (ready) return "ready";

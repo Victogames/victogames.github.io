@@ -11,8 +11,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-B_AURxAh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CaNwwB-H.css">
+  <script type="module" crossorigin src="./assets/index-Do2EmN48.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CjdU1uov.css">
 </head>
 <body>
 <canvas id="view" tabindex="0"></canvas>
@@ -33,7 +33,7 @@
   <button id="pause" class="round" data-aria="menu.title"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
   <div id="toast" role="status"></div>
 </div>
-<div id="say" hidden aria-live="polite"><b></b><span></span></div><div id="use" hidden><span id="use-text"></span><span id="use-key"></span></div>
+<div id="edge" aria-hidden="true"></div><div id="say" hidden aria-live="polite"><b></b><span></span></div><div id="use" hidden><span id="use-text"></span><span id="use-key"></span></div>
 <div id="ouch"></div>
 <div id="fade"></div>
 <div id="touch" hidden>
@@ -117,6 +117,8 @@
 <div id="rotate"><img class="logo" src="./assets/logo-ByzKW0eS.webp" width="1200" height="446" alt="Zippy">
   <div class="turn"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M52 40A78 78 0 0 1 172 78M148 160A78 78 0 0 1 28 122" fill="none" stroke="#53ced6" stroke-width="9" stroke-linecap="round"/><path d="M180 52L175 88 144 70ZM20 148L25 112 56 130Z" fill="#53ced6"/></svg><span></span></div>
   <p data-i18n="rotate"></p></div>
-<div id="loading"><h1><img class="logo" src="./assets/logo-ByzKW0eS.webp" width="1200" height="446" alt="Zippy"></h1><p id="load-text">Načítám…</p><button id="repair" hidden></button></div>
+<p id="update-progress" role="status" hidden></p>
+<div id="installing" role="alert" hidden><h1><img class="logo" src="./assets/logo-ByzKW0eS.webp" width="1200" height="446" alt="Zippy"></h1><p id="installing-text"></p><div class="loadbar busy"><i></i></div><p id="installing-note"></p></div>
+<div id="loading"><h1><img class="logo" src="./assets/logo-ByzKW0eS.webp" width="1200" height="446" alt="Zippy"></h1><p id="load-text">Načítám…</p><p id="load-slow"></p><button id="repair" hidden></button></div>
 </body>
 </html>
