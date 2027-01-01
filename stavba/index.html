@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Zippy – stavba světů</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d2a33">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 30%,#1a5561,#0d2a33 70%);color:#f6ecd2;font:17px/1.5 Georgia,"Times New Roman",serif}
+form{width:min(100%,400px);padding:28px 26px;border:2px solid #c99b4a;border-radius:20px;background:#103640;box-shadow:0 18px 50px #0008}
+h1{margin:0 0 6px;font-size:26px;line-height:1.2;text-wrap:balance}
+p{margin:0 0 18px;color:#c5d6d2}
+label{display:block;margin-bottom:6px;font-weight:700}
+input{width:100%;padding:13px 14px;border:2px solid #3c7a80;border-radius:12px;background:#0a2129;color:#fff;font:18px/1.3 ui-monospace,Menlo,Consolas,monospace}
+input:focus-visible,button:focus-visible{outline:3px solid #ffd57a;outline-offset:2px}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:linear-gradient(#f2c25f,#d9952f);color:#2c1c05;font:700 18px/1.2 Georgia,serif;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#note{min-height:1.5em;margin:14px 0 0;color:#ffd0b8}
+</style>
+</head>
+<body>
+<form id="lock" hidden>
+<h1>Stavba světů</h1>
+<p>Soukromá stránka. Heslo stačí zadat jednou, toto zařízení si ho zapamatuje.</p>
+<input type="text" name="username" value="Zippy" autocomplete="username" hidden>
+<label for="pass">Heslo</label>
+<input id="pass" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<button id="go">Otevřít</button>
+<p id="note" role="status"></p>
+</form>
+<script type="module">
+const form = document.getElementById("lock"), pass = document.getElementById("pass"), go = document.getElementById("go"), note = document.getElementById("note");
+const db = (mode, act) => new Promise((ok, no) => { const r = indexedDB.open("zippy-stavba", 1); r.onupgradeneeded = () => r.result.createObjectStore("klic"); r.onerror = () => no(r.error); r.onsuccess = () => { const t = r.result.transaction("klic", mode), q = act(t.objectStore("klic")); t.oncomplete = () => { r.result.close(); ok(q.result); }; t.onerror = () => { r.result.close(); no(t.error); }; }; });
+const enter = async () => { await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }); await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((ok) => { navigator.serviceWorker.addEventListener("controllerchange", ok, { once: true }); setTimeout(ok, 3000); }); location.replace("./app/editor/"); };
+const check = async (key) => { const r = await fetch("./data/seznam.bin", { cache: "no-cache" }); if (!r.ok) throw new Error("síť"); const b = await r.arrayBuffer(); try { await crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(b, 0, 12) }, key, new Uint8Array(b, 12)); return true; } catch { return false; } };
+if (!("serviceWorker" in navigator) || !window.isSecureContext) { form.hidden = false; go.disabled = true; note.textContent = "Tenhle prohlížeč editor neotevře. Nejčastěji pomůže vypnout anonymní okno."; }
+else {
+  if (location.hash === "#zamknout") { await db("readwrite", (s) => s.delete("klic")).catch(() => {}); history.replaceState(null, "", "./"); }
+  const key = await db("readonly", (s) => s.get("klic")).catch(() => null); let open = false; if (key) try { open = await check(key); } catch { open = true; }
+  if (open) await enter(); else { form.hidden = false; pass.focus(); }
+}
+form.addEventListener("submit", async (e) => {
+  e.preventDefault(); go.disabled = true; note.textContent = "Otevírám…";
+  try {
+    const { salt, rounds } = await (await fetch("./data/zamek.json", { cache: "no-cache" })).json(), word = new TextEncoder().encode(pass.value.toLowerCase().replace(/[^a-z0-9]/g, ""));
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: Uint8Array.from(atob(salt), (c) => c.charCodeAt(0)), iterations: rounds }, await crypto.subtle.importKey("raw", word, "PBKDF2", false, ["deriveKey"]), { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    if (!(await check(key))) { note.textContent = "Tohle heslo nesedí. Zkuste ho zkopírovat celé."; go.disabled = false; pass.select(); return; }
+    await db("readwrite", (s) => s.put(key, "klic")); await enter();
+  } catch (x) { console.warn(x); note.textContent = "Nepovedlo se to načíst. Zkontrolujte připojení a zkuste to znovu."; go.disabled = false; }
+});
+</script>
+</body>
+</html>
