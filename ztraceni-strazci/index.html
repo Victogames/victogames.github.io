@@ -11,7 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" href="./icon-192.png">
-  <script type="module" crossorigin src="./assets/index-BGKvHoaf.js"></script>
+  <script type="module" crossorigin src="./assets/index-Bu42Mu44.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CjdU1uov.css">
 </head>
 <body>
@@ -98,6 +98,14 @@
     <label><span data-i18n="set.follow"></span><input id="s-follow" type="checkbox"></label>
     <label><span data-i18n="set.look"></span><select id="s-look"><option value="auto" data-i18n="look.auto"></option><option value="tropicky" data-i18n="look.tropicky"></option><option value="ohnivy" data-i18n="look.ohnivy"></option><option value="ledovy" data-i18n="look.ledovy"></option><option value="kouzelny" data-i18n="look.kouzelny"></option><option value="lavovy" data-i18n="look.lavovy"></option></select></label>
     <label><span data-i18n="set.hud"></span><select id="s-hud"><option value="full" data-i18n="hud.full"></option><option value="auto" data-i18n="hud.auto"></option><option value="min" data-i18n="hud.min"></option></select></label>
+    <h2 data-i18n="sound.heading"></h2>
+    <label><span data-i18n="sound.on"></span><input id="s-zvuk-ticho" type="checkbox"></label>
+    <label><span data-i18n="sound.music.on"></span><input id="s-zvuk-bezHudby" type="checkbox"></label>
+    <label><span data-i18n="sound.all"></span><input id="s-zvuk-celkem" type="range" min="0" max="1" step="0.05"></label>
+    <label><span data-i18n="sound.effects"></span><input id="s-zvuk-zvuky" type="range" min="0" max="1" step="0.05"></label>
+    <label><span data-i18n="sound.world"></span><input id="s-zvuk-prostredi" type="range" min="0" max="1" step="0.05"></label>
+    <label><span data-i18n="sound.voices"></span><input id="s-zvuk-hlasy" type="range" min="0" max="1" step="0.05"></label>
+    <label><span data-i18n="sound.music"></span><input id="s-zvuk-hudba" type="range" min="0" max="1" step="0.05"></label>
     <h2 data-i18n="update.heading"></h2>
     <p><span data-i18n="update.version"></span> <span id="version-menu"></span></p>
     <div id="updates" class="row"><button id="check" data-i18n="update.check"></button><p id="update-msg" role="status"></p></div>
@@ -111,6 +119,8 @@
     <p data-i18n="report.hunt.help"></p>
     <div class="row"><button id="hunt" data-i18n="report.hunt"></button></div>
     <pre id="report"></pre>
+    <h2 data-i18n="credits.heading"></h2>
+    <p data-i18n="credits.sound"></p>
     <p id="msg" role="status"></p>
   </div>
 </div>
