@@ -5,8 +5,9 @@ const stored = () => new Promise((ok, no) => { const r = indexedDB.open("zippy-s
 const open = async (buffer) => crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(buffer, 0, 12) }, key, new Uint8Array(buffer, 12));
 async function files(fresh) {
   if (fresh || !list) {
-    const r = await fetch(`${ROOT}data/seznam.bin`, { cache: "no-cache" }); if (!r.ok) throw new Error(`seznam ${r.status}`); list = JSON.parse(new TextDecoder().decode(await open(await r.arrayBuffer())));
-    const names = new Set(Object.values(list).map((f) => f[0])), c = await caches.open(CACHE); for (const q of await c.keys()) if (!names.has(q.url.split("/").pop())) await c.delete(q);
+    const at = `${ROOT}data/seznam.bin`, kept = await caches.open(CACHE), r = await fetch(at, { cache: "no-cache" }).then((q) => { if (!q.ok) throw new Error(`seznam ${q.status}`); return q; }).catch(async (e) => { const old = await kept.match(at); if (old) return old; throw e; });
+    /* Když síť vypadne, poslouží poslední známý seznam. */ await kept.put(at, r.clone()).catch(() => {}); list = JSON.parse(new TextDecoder().decode(await open(await r.arrayBuffer())));
+    const names = new Set(Object.values(list).map((f) => f[0])), c = await caches.open(CACHE); for (const q of await c.keys()) if (!q.url.endsWith("/seznam.bin") && !names.has(q.url.split("/").pop())) await c.delete(q);
   }
   return list;
 }

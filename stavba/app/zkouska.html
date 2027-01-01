@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><title>Zippy</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d2a33;color:#f6ecd2;font:18px/1.5 Georgia,serif;text-align:center}button{margin-top:14px;padding:13px 24px;border:0;border-radius:12px;background:#e9ab45;color:#2c1c05;font:700 18px/1.2 Georgia,serif;cursor:pointer}</style></head><body><div><div id="t">Připravuji zkoušku…</div><button id="b" hidden>Zkusit znovu</button></div>
+<script>
+// Sem se prohlížeč dostane jen tehdy, když se odemykání editoru nestihlo spustit. Probudí ho a stránku otevře znovu.
+(async function () {
+  var n = Number(sessionStorage.getItem("zippy-znovu") || 0), b = document.getElementById("b"); sessionStorage.setItem("zippy-znovu", String(n + 1));
+  b.onclick = function () { sessionStorage.removeItem("zippy-znovu"); location.reload(); };
+  try { await navigator.serviceWorker.register("../sw.js", { updateViaCache: "none" }); await navigator.serviceWorker.ready; await fetch("../app/zkouska.html?probud=" + Date.now()).catch(function () {}); } catch (e) { console.warn(e); }
+  if (n < 5) setTimeout(function () { location.reload(); }, 300 + n * 700); else { document.getElementById("t").textContent = "Zkoušku se nepovedlo otevřít."; b.hidden = false; }
+})();
+</script></body></html>
